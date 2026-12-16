@@ -1,0 +1,21 @@
+{
+  "name": "pr-story",
+  "owner": {
+    "name": "aminulzisan",
+    "url": "https://github.com/aminulzisan"
+  },
+  "metadata": {
+    "description": "PR Story: AI pull request descriptions for Claude Code that explain why the agent made each change.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "pr-story",
+      "source": "./",
+      "description": "Write pull request descriptions that explain WHY an AI coding agent changed your code: goal, decisions, files touched, commands and tests run, risks, and how to verify.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "tags": ["pull-request", "code-review", "github", "documentation"]
+    }
+  ]
+}

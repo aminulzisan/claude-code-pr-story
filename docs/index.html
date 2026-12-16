@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PR Story — AI Pull Request Descriptions for Claude Code</title>
+<meta name="description" content="PR Story is a free, open-source Claude Code plugin that writes pull request descriptions explaining WHY AI-generated code changed: decisions, tests actually run, what was not verified, risks, and where to start reviewing.">
+<meta name="keywords" content="Claude Code plugin, AI pull request description generator, PR description generator, AI code review, GitHub pull request template, Claude Code skills, AI agent transparency">
+<link rel="canonical" href="https://aminulzisan.github.io/claude-code-pr-story/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#d97757">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PR Story">
+<meta property="og:title" content="PR Story — Your AI agent wrote the code. PR Story tells reviewers why.">
+<meta property="og:description" content="Free Claude Code plugin: PR descriptions with the goal, decisions, tests actually run, what was not verified, and where to start reviewing.">
+<meta property="og:url" content="https://aminulzisan.github.io/claude-code-pr-story/">
+<meta property="og:image" content="https://aminulzisan.github.io/claude-code-pr-story/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PR Story — AI pull request descriptions for Claude Code">
+<meta name="twitter:description" content="Your AI agent wrote the code. PR Story tells reviewers why.">
+<meta name="twitter:image" content="https://aminulzisan.github.io/claude-code-pr-story/og.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "PR Story",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "description": "A Claude Code plugin that writes pull request descriptions explaining the reasoning behind AI-generated code.",
+      "url": "https://aminulzisan.github.io/claude-code-pr-story/",
+      "downloadUrl": "https://github.com/aminulzisan/claude-code-pr-story",
+      "softwareVersion": "0.1.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@type": "Person", "name": "aminulzisan", "url": "https://github.com/aminulzisan" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is PR Story?", "acceptedAnswer": { "@type": "Answer", "text": "A Claude Code plugin that generates pull request descriptions from your AI coding session: the reasoning, decisions, tests run and risks behind the code, not only a summary of the diff." } },
+        { "@type": "Question", "name": "Does PR Story need an API key?", "acceptedAnswer": { "@type": "Answer", "text": "No. It runs inside your existing Claude Code session and uses your local git and GitHub CLI." } },
+        { "@type": "Question", "name": "Will it overwrite what I wrote in my pull request?", "acceptedAnswer": { "@type": "Answer", "text": "No. The --update option replaces only the PR Story block between its markers and keeps everything else." } }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#faf9f5; --fg:#1f1e1d; --muted:#6b6a68; --accent:#d97757; --card:#fff; --line:#e8e6dc; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1f1e1d; --fg:#f0eee6; --muted:#a3a19b; --card:#2a2927; --line:#3a3936; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 20px 80px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height:1.1; margin:0 0 16px; letter-spacing:-0.02em; }
+  h1 span { color: var(--accent); }
+  h2 { margin-top: 56px; font-size: 26px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 680px; }
+  .cta { display:flex; gap:12px; flex-wrap:wrap; margin: 28px 0; }
+  .btn { display:inline-block; padding:12px 20px; border-radius:10px; font-weight:600; text-decoration:none; }
+  .btn.primary { background:var(--accent); color:#fff; }
+  .btn.ghost { border:1px solid var(--line); color:var(--fg); }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; overflow-x:auto; font-size:15px; }
+  code { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card h3 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  table { border-collapse: collapse; width:100%; font-size:15px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; }
+  footer { margin-top:64px; color:var(--muted); font-size:14px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p><strong>📖 PR Story</strong> · Claude Code plugin · Free &amp; open source</p>
+    <h1>Your AI agent wrote the code.<br><span>PR Story tells reviewers why.</span></h1>
+    <p class="lead">PR Story writes pull request descriptions from the Claude Code session that made the changes: the goal, the decisions and rejected alternatives, the tests that actually ran, what was <strong>not</strong> verified, and where to start reviewing.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/aminulzisan/claude-code-pr-story">⭐ Star on GitHub</a>
+      <a class="btn ghost" href="https://github.com/aminulzisan/claude-code-pr-story/blob/main/examples/example-pr.md">See an example PR</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Install in 2 commands</h2>
+    <pre><code>/plugin marketplace add aminulzisan/claude-code-pr-story
+/plugin install pr-story@pr-story</code></pre>
+    <p>Then, on any branch Claude has worked on, run <code>/pr-story:story</code>, or <code>/pr-story:story --create</code> to open the pull request directly.</p>
+  </section>
+
+  <section>
+    <h2>Why AI pull requests need a story</h2>
+    <div class="grid">
+      <div class="card"><h3>🧭 Why, not just what</h3><p>The diff shows what changed. PR Story explains the goal and the reasoning.</p></div>
+      <div class="card"><h3>⚖️ Decisions</h3><p>A table of real choices, the alternative rejected, and why.</p></div>
+      <div class="card"><h3>✅ Honest verification</h3><p>Lists only tests that actually ran, plus a "Not verified" list.</p></div>
+      <div class="card"><h3>🗺️ Reviewer guide</h3><p>Which file to open first, and what to check there.</p></div>
+      <div class="card"><h3>🔁 Safe re-runs</h3><p><code>--update</code> replaces only its own block and keeps your edits.</p></div>
+      <div class="card"><h3>🔒 Private by default</h3><p>No API key and no extra service. Secrets and local paths are left out.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Commands</h2>
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>/pr-story:story</code></td><td>Write the description and show it</td></tr>
+      <tr><td><code>/pr-story:story --create</code></td><td>Open a new pull request with it</td></tr>
+      <tr><td><code>/pr-story:story --update</code></td><td>Refresh the open PR's story section</td></tr>
+      <tr><td><code>/pr-story:story --base develop</code></td><td>Compare against another branch</td></tr>
+      <tr><td><code>/pr-story:story --no-credit</code></td><td>Leave out the footer credit</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <p><strong>Does it need an API key?</strong> No. It runs inside your Claude Code session with your local <code>git</code> and <code>gh</code>.</p>
+    <p><strong>Does it work with GitLab?</strong> Print mode works anywhere; paste the output into your merge request.</p>
+    <p><strong>Can it describe commits made earlier?</strong> Yes. It reconstructs the story from the diff and commit messages, and says the reasoning is inferred.</p>
+  </section>
+
+  <footer>
+    MIT licensed · <a href="https://github.com/aminulzisan/claude-code-pr-story">github.com/aminulzisan/claude-code-pr-story</a>
+  </footer>
+</main>
+</body>
+</html>

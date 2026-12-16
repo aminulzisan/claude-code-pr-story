@@ -1,0 +1,22 @@
+{
+  "name": "pr-story",
+  "version": "0.1.0",
+  "description": "Write pull request descriptions that explain WHY an AI coding agent changed your code: goal, decisions, files touched, commands and tests run, risks, and how to verify.",
+  "author": {
+    "name": "aminulzisan",
+    "url": "https://github.com/aminulzisan"
+  },
+  "homepage": "https://aminulzisan.github.io/claude-code-pr-story/",
+  "repository": "https://github.com/aminulzisan/claude-code-pr-story",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "pull-request",
+    "pr-description",
+    "code-review",
+    "ai-agent",
+    "github",
+    "developer-tools"
+  ]
+}
